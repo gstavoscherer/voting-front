@@ -84,9 +84,11 @@ export default function Vote() {
       <div>
         <h1>{poll.title}</h1>
         <div className="message">Voce ja votou! Aguarde o encerramento para ver os resultados.</div>
-        <button className="btn-danger" style={{ marginTop: '1rem' }} onClick={handleClose}>
-          Encerrar votacao
-        </button>
+        {poll.is_owner && (
+          <button className="btn-danger" style={{ marginTop: '1rem' }} onClick={handleClose}>
+            Encerrar votacao
+          </button>
+        )}
       </div>
     )
   }
@@ -103,9 +105,11 @@ export default function Vote() {
       {poll.vote_type === 'ranking' && (
         <RankingVote options={poll.options} onSubmit={handleRanking} disabled={submitting} />
       )}
-      <button className="btn-danger" style={{ marginTop: '2rem' }} onClick={handleClose}>
-        Encerrar votacao
-      </button>
+      {poll.is_owner && (
+        <button className="btn-danger" style={{ marginTop: '2rem' }} onClick={handleClose}>
+          Encerrar votacao
+        </button>
+      )}
     </div>
   )
 }

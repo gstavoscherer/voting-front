@@ -22,6 +22,7 @@ export interface Poll {
   options: PollOption[]
   results?: OptionResult[]
   has_voted: boolean
+  is_owner: boolean
 }
 
 export interface CreatePollResponse {

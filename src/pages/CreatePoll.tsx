@@ -36,7 +36,7 @@ export default function CreatePoll() {
     }
     try {
       const poll = await createPoll(title.trim(), voteType, filtered)
-      setCreatedLink(`${window.location.origin}/${poll.id}`)
+      setCreatedLink(`${window.location.origin}/vote/${poll.id}`)
     } catch {
       setError('Erro ao criar votacao')
     }
